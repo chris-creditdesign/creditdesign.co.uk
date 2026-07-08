@@ -2,6 +2,17 @@ import type { PortfolioItem } from "../types";
 
 export const projects: PortfolioItem[] = [
 	{
+		eyebrow: "Game",
+		altText: 'Snippets of an infographic showing a map of the United States with a bar chart',
+		caption: '',
+		srcURL: "img/portfolio/mars-game.jpg",
+		headline: "Can you terraform Mars?",
+		href: "https://www.nature.com/immersive/d41586-026-01978-8/index.html",
+		footnote: "Written by Alexandra Witze with illustrations by Petra Péterffy.",
+		subHead: "2026",
+		text: "Interactive game built with <strong>SvelteKit</strong>, inviting readers to try their hand at terraforming Mars."
+	},
+	{
 		eyebrow: "Data investigation",
 		altText: 'Snippets of an infographic showing a map of the United States with a bar chart',
 		caption: '',
@@ -33,16 +44,5 @@ export const projects: PortfolioItem[] = [
 		footnote: "Written and edited by Kerri Smith.",
 		subHead: "2023",
 		text: "Scrollytelling canvas graphic built with <strong>Svelte</strong> and <strong>D3</strong> to be embedded in a <a href=\"https://shorthand.com/\">Shorthand</a> page."
-	},
-	{
-		eyebrow: "Immersive article",
-		altText: '3D model of an insulin molecule.',
-		caption: '',
-		srcURL: "img/portfolio/diabetes-small.jpg",
-		headline: "Milestones in diabetes",
-		href: "https://www.nature.com/immersive/d42859-021-00002-5/index.html",
-		footnote: "Produced by <i>Nature</i> Milestones.",
-		subHead: "2021",
-		text: "Timeline and 3D animation built with <strong>Svelte</strong>, <strong>Three.js</strong> and <strong>GSAP</strong>. Insulin molecule downloaded from <em>Protein Data Bank</em> and processed with <strong>Blender</strong>."
 	}
 ];
