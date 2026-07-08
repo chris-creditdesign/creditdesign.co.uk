@@ -1,45 +1,48 @@
 <script>
 	import CardSideImage from '$lib/CardSideImage/index.svelte';
 
-	export let boxSpace = 'var(--s-1)';
-	/**
-	 * - altText
-	 * - caption
-	 * - eyebrow
-	 * - footnote
-	 * - headline
-	 * - href
-	 * - srcURL
-	 * - subHead
-	 * - text
-	 */
-	export let cardData;
-	export let cardHeaderStackSpace = 'var(--s-4)';
-	export let className = '';
-	export let headerLevel = 'h2';
-	export let headlineFontSize = 'big-2';
-	export let id = '';
-	/**
-	 * Minimum percentage of the components width that the text can
-	 * be squashed to before switching to the stacked view.
-	 */
-	export let textMinWidth = '50%';
-	export let imageOnLeft = true;
-	/**
-	 * Space between the text block and the image,
-	 * either stacked or side by side.
-	 */
-	export let sidebarSpace = 'var(--s-1)';
-	/**
-	 * Width of the image when in side by side view.
-	 */
-	export let imageWidth = 'var(--s7)';
-	/**
-	 * Stack space within the text block
-	 */
-	export let stackSpace = 'var(--s-1)';
-	export let relatedLinksStackSpace = 'var(--s-3)';
-	export let theme = 'invert';
+	let {
+		boxSpace = 'var(--s-1)',
+		/**
+		 * - altText
+		 * - caption
+		 * - eyebrow
+		 * - footnote
+		 * - headline
+		 * - href
+		 * - srcURL
+		 * - subHead
+		 * - text
+		 */
+		cardData,
+		cardHeaderStackSpace = 'var(--s-4)',
+		className = '',
+		headerLevel = 'h2',
+		headlineFontSize = 'big-2',
+		id = '',
+		/**
+		 * Minimum percentage of the components width that the text can
+		 * be squashed to before switching to the stacked view.
+		 */
+		textMinWidth = '50%',
+		imageOnLeft = true,
+		/**
+		 * Space between the text block and the image,
+		 * either stacked or side by side.
+		 */
+		sidebarSpace = 'var(--s-1)',
+		/**
+		 * Width of the image when in side by side view.
+		 */
+		imageWidth = 'var(--s7)',
+		/**
+		 * Stack space within the text block
+		 */
+		stackSpace = 'var(--s-1)',
+		relatedLinksStackSpace = 'var(--s-3)',
+		theme = 'invert',
+		children
+	} = $props();
 </script>
 
 <div class={`card invert ${className}`} data-theme={theme}>
@@ -59,7 +62,7 @@
 			{relatedLinksStackSpace}
 			{theme}
 		>
-			<slot />
+			{@render children?.()}
 		</CardSideImage>
 	</div>
 	<!-- </Box> -->

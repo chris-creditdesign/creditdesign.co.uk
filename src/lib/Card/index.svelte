@@ -19,15 +19,18 @@
 	 * - subHead
 	 * - text
 	 */
-	export let cardData;
-	export let cardHeaderStackSpace = 'var(--s-4)';
-	export let className = '';
-	export let headerLevel = 'h2';
-	export let headlineFontSize = 'big-2';
-	export let id = '';
-	export let stackSpace = 'var(--s-1)';
-	export let relatedLinksStackSpace = 'var(--s-3)';
-	export let theme = '';
+	let {
+		cardData,
+		cardHeaderStackSpace = 'var(--s-4)',
+		className = '',
+		headerLevel = 'h2',
+		headlineFontSize = 'big-2',
+		id = '',
+		stackSpace = 'var(--s-1)',
+		relatedLinksStackSpace = 'var(--s-3)',
+		theme = '',
+		children
+	} = $props();
 
 	let { altText, caption, footnote, srcURL, text, relatedLinksHeadline, relatedLinks } = cardData;
 </script>
@@ -46,33 +49,13 @@
 			</p>
 		{/if}
 
-		{#if relatedLinks && relatedLinks.length}
-			<div class="footnote font-size:small font-family:sans-serif">
-				<Stack stackSpace={relatedLinksStackSpace}>
-					{#if relatedLinksHeadline}
-						<p>
-							{@html relatedLinksHeadline}
-						</p>
-					{/if}
-
-					<Stack stackSpace={relatedLinksStackSpace} list={true}>
-						{#each relatedLinks as link, i (i)}
-							<li>
-								{@html link.value}
-							</li>
-						{/each}
-					</Stack>
-				</Stack>
-			</div>
-		{/if}
-
 		{#if footnote}
 			<p class="b-footnote">
 				{@html footnote}
 			</p>
 		{/if}
 
-		<slot />
+		{@render children?.()}
 	</div>
 </div>
 

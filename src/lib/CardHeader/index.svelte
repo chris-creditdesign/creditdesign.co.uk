@@ -7,15 +7,17 @@
 	 * - headline
 	 * - href
 	 */
-	export let cardData;
 
 	/**
 	 * Space between eyebrow, headline and sub-head
 	 */
-	export let cardHeaderStackSpace = 'var(--s-4)';
-	export let headerLevel = 'h2';
-	export let headlineFontSize = 'big-2';
-	export let id = '';
+	let {
+		cardData,
+		cardHeaderStackSpace = 'var(--s-4)',
+		headerLevel = 'h2',
+		headlineFontSize = 'big-2',
+		id = ''
+	} = $props();
 
 	let { eyebrow, subHead, headline, href } = cardData;
 </script>

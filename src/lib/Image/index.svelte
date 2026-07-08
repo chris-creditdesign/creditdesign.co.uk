@@ -1,14 +1,16 @@
 <script>
 	import { onMount } from 'svelte';
 
-	export let altText;
-	export let caption = '';
-	export let className = '';
-	export let srcURL;
-	/**
-	 * Optional space to move caption in from side of video.
-	 */
-	export let captionSpace = 0;
+	let {
+		altText,
+		caption = '',
+		className = '',
+		srcURL,
+		/**
+		 * Optional space to move caption in from side of video.
+		 */
+		captionSpace = 0
+	} = $props();
 
 	let image;
 
@@ -18,7 +20,7 @@
 
 	let captionStyle = `${captionSpaceComponent}`;
 
-	$: src = srcURL;
+	let src = $state(srcURL);
 
 	onMount(() => {
 		if ('loading' in HTMLImageElement.prototype) {

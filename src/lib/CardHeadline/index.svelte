@@ -2,10 +2,13 @@
 	/**
 	 * - href
 	 */
-	export let cardData;
-	export let headerLevel = 'h2';
-	export let headlineFontSize = 'big-2';
-	export let id = '';
+	let {
+		cardData,
+		headerLevel = 'h2',
+		headlineFontSize = 'big-2',
+		id = '',
+		children
+	} = $props();
 
 	let { href } = cardData;
 
@@ -22,5 +25,5 @@
 </script>
 
 <svelte:element this={tag} id={useId} {tabindex} class={className}>
-	<slot />
+	{@render children?.()}
 </svelte:element>
