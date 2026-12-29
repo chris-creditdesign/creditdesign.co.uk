@@ -1,11 +1,11 @@
 /**
  * Selects an index from the weights array using roulette wheel selection.
- * 
+ *
  * Each index's probability of being selected is proportional to its weight.
- * 
+ *
  * - Source selection: Nodes with higher activity have higher probability of initiating connections.
  * - Target selection: Nodes with higher homophily × in-degree have higher probability of receiving connections
- * 
+ *
  */
 function rouletteIndex(weights: number[], rng: () => number) {
 	const wheelSize = weights.reduce((a, b) => a + b, 0);
@@ -19,9 +19,9 @@ function rouletteIndex(weights: number[], rng: () => number) {
 	// A random point between 0 and the total weight sum.
 	// This simulates spinning the roulette wheel.
 	let x = rng() * wheelSize;
-	
+
 	// Find the index where the random point falls.
-	// Walk through the weights, subtracting each one from x. 
+	// Walk through the weights, subtracting each one from x.
 	// When x becomes ≤ 0, we've found our selected index.
 	for (let i = 0; i < weights.length; i++) {
 		x -= weights[i];

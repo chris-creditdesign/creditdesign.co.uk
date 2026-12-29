@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { onMount } from "svelte";
-	import { tweened } from "svelte/motion";
-	import { expoOut } from "svelte/easing";
-	import { getCanvasContext } from "./create-canvas-context.svelte";
+	import { untrack, onMount } from 'svelte';
+	import { Tween } from 'svelte/motion';
+	import { expoOut } from 'svelte/easing';
+	import { getCanvasContext } from './create-canvas-context.svelte';
 
 	type Props = {
 		key: string;
@@ -25,19 +25,18 @@
 		arrowHeadSize = 8,
 		opacity = 1,
 		index = 0,
-		color = "#000000",
+		color = '#000000'
 	}: Props = $props();
 
-	const { linkDrawFunctions } = getCanvasContext(key);
+	const { linkDrawFunctions } = getCanvasContext(untrack(() => key));
 
-	const tweenedOpacity = tweened(opacity, {
-		duration: 400,
-		easing: expoOut,
-		delay: index * 0.25,
-	});
-
+	const tweenedOpacity = new Tween(untrack(() => opacity));
 	$effect(() => {
-		tweenedOpacity.set(opacity);
+		tweenedOpacity.set(opacity, {
+			duration: 400,
+			easing: expoOut,
+			delay: index * 0.25
+		});
 	});
 
 	onMount(() => {
@@ -50,7 +49,7 @@
 
 	function drawFn(ctx: CanvasRenderingContext2D) {
 		ctx.save();
-		ctx.globalAlpha = $tweenedOpacity;
+		ctx.globalAlpha = tweenedOpacity.current;
 		ctx.strokeStyle = color;
 		ctx.lineWidth = 1;
 		ctx.fillStyle = color;

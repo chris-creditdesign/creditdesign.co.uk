@@ -5,8 +5,8 @@
 	 * @component
 	 */
 
-	import CardHeader from '$lib/CardHeader/index.svelte';
-	import Image from '$lib/Image/index.svelte';
+	import CardHeader from '#lib/CardHeader/index.svelte';
+	import Image from '#lib/Image/index.svelte';
 
 	/**
 	 * - altText
@@ -27,12 +27,11 @@
 		headlineFontSize = 'big-2',
 		id = '',
 		stackSpace = 'var(--s-1)',
-		relatedLinksStackSpace = 'var(--s-3)',
 		theme = '',
-		children
+		children = undefined
 	} = $props();
 
-	let { altText, caption, footnote, srcURL, text, relatedLinksHeadline, relatedLinks } = cardData;
+	let { altText, caption, footnote, srcURL, text } = $derived(cardData);
 </script>
 
 <div class={`card ${className}`} data-theme={theme}>
@@ -45,12 +44,14 @@
 
 		{#if text}
 			<p>
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -- Trusted markup authored in src/routes/projects.ts -->
 				{@html text}
 			</p>
 		{/if}
 
 		{#if footnote}
 			<p class="b-footnote">
+				<!-- eslint-disable-next-line svelte/no-at-html-tags -- Trusted markup authored in src/routes/projects.ts -->
 				{@html footnote}
 			</p>
 		{/if}

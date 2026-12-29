@@ -1,4 +1,4 @@
-import type { Edge, Node } from "../types";
+import type { Edge, Node } from '../types';
 
 const DEFAULT_PAGERANK_OPTIONS = {
 	/** Damping factor (probability of continuing the random walk) */
@@ -6,7 +6,7 @@ const DEFAULT_PAGERANK_OPTIONS = {
 	/** Convergence tolerance */
 	convergenceTolerance: 1e-9,
 	/** Maximum number of iterations to prevent infinite loops */
-	maxIter: 100,
+	maxIter: 100
 };
 
 type PageRankOptions = Partial<typeof DEFAULT_PAGERANK_OPTIONS>;
@@ -16,8 +16,8 @@ type PageRankOptions = Partial<typeof DEFAULT_PAGERANK_OPTIONS>;
  * Returns nodes with updated scores.
  */
 function computePageRank<T extends Node>(
-	nodes: T[], 
-	edges: Edge[], 
+	nodes: T[],
+	edges: Edge[],
 	options: PageRankOptions = {}
 ): (T & { score: number })[] {
 	const config = { ...DEFAULT_PAGERANK_OPTIONS, ...options };
@@ -42,7 +42,6 @@ function computePageRank<T extends Node>(
 		const next = Array(nodesLength).fill((1 - alpha) / nodesLength);
 
 		for (let u = 0; u < nodesLength; u++) {
-			
 			if (outDeg[u] === 0) {
 				// Dangling node - no outgoing edges
 				// Distributes the node's PageRank equally to ALL nodes.
@@ -61,10 +60,10 @@ function computePageRank<T extends Node>(
 		}
 
 		let delta = 0;
-		
+
 		for (let i = 0; i < nodesLength; i++) {
-			delta += Math.abs(next[i] - pr[i])
-		};
+			delta += Math.abs(next[i] - pr[i]);
+		}
 
 		pr = next;
 

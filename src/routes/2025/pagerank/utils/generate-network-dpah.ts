@@ -1,7 +1,7 @@
-import type { Node, Edge } from "../types";
-import { mulberry32 } from "./mulberry-32";
-import { samplePowerLaw } from "./sample-power-law";
-import { rouletteIndex } from "./roulette-index";
+import type { Node, Edge } from '../types';
+import { mulberry32 } from './mulberry-32';
+import { samplePowerLaw } from './sample-power-law';
+import { rouletteIndex } from './roulette-index';
 
 const DEFAULT_DPAH_OPTIONS = {
 	/** Seed for random number generation (for reproducibility) */
@@ -13,7 +13,7 @@ const DEFAULT_DPAH_OPTIONS = {
 	/** Power-law exponent for majority group activity */
 	gamma_M: 3.0,
 	/** Power-law exponent for minority group activity */
-	gamma_m: 3.0,
+	gamma_m: 3.0
 };
 
 type GenerateNetworkDPAHOptions = Partial<typeof DEFAULT_DPAH_OPTIONS>;
@@ -21,11 +21,11 @@ type GenerateNetworkDPAHOptions = Partial<typeof DEFAULT_DPAH_OPTIONS>;
 /**
  * Generates edges for a network using a Degree-Preserving Activity-Driven Homophily (DPAH) model.
  * This model combines:
- * 
+ *
  * - Activity-driven edge formation (nodes with higher activity are more likely to initiate connections)
  * - Homophily-based target selection (nodes prefer to connect to similar nodes based on group membership)
  * - Power-law distributed activity levels (reflecting real-world social network patterns)
- * 
+ *
  * This function helps create realistic social network structures where connection patterns
  * reflect both individual activity levels and group-based homophily.
  */
@@ -44,15 +44,15 @@ export function generateNetworkDPAH(
 	const groups = nodes.map((d) => d.group);
 
 	const homophilyMap = {
-		"M|M": h_MM,     // Majority-to-majority connection probability
-		"m|m": h_mm,     // Minority-to-minority connection probability  
-		"M|m": 1 - h_MM, // Majority-to-minority connection probability
-		"m|M": 1 - h_mm, // Minority-to-majority connection probability
+		'M|M': h_MM, // Majority-to-majority connection probability
+		'm|m': h_mm, // Minority-to-minority connection probability
+		'M|m': 1 - h_MM, // Majority-to-minority connection probability
+		'm|M': 1 - h_mm // Minority-to-majority connection probability
 	};
 
 	// activity-driven source probs (power-law per group)
 	const activities = groups.map((g) =>
-		samplePowerLaw(g === "M" ? gamma_M : gamma_m, randomNumberGenerator)
+		samplePowerLaw(g === 'M' ? gamma_M : gamma_m, randomNumberGenerator)
 	);
 
 	const actSum = activities.reduce((a, b) => a + b, 0) || 1;
@@ -64,9 +64,9 @@ export function generateNetworkDPAH(
 	const existingEdges = new Set<string>(); // Track existing edges to prevent duplicates
 
 	for (let i = 0; i < numEdges; i++) {
-		let sourceIndex = -1;
+		let sourceIndex: number;
 		let targetIndex = -1;
-		let edgeId = "";
+		let edgeId = '';
 		let attempts = 0;
 		const maxAttempts = numEdges * 10; // Prevent infinite loops
 
@@ -80,7 +80,7 @@ export function generateNetworkDPAH(
 				if (v === sourceIndex) {
 					continue;
 				}
-				
+
 				const potentialEdgeId = `${nodes[sourceIndex].id}-${nodes[v].id}`;
 				if (existingEdges.has(potentialEdgeId)) {
 					continue;
@@ -89,7 +89,7 @@ export function generateNetworkDPAH(
 				const homophily = homophilyMap[`${groups[sourceIndex]}|${groups[v]}`];
 
 				// Combine homophily and popularity of target nodes to create preferential attachment.
-				// Nodes that already have many incoming connections are more likely to receive new ones.			
+				// Nodes that already have many incoming connections are more likely to receive new ones.
 				targetWeights[v] = homophily * inDeg[v];
 			}
 
@@ -103,7 +103,7 @@ export function generateNetworkDPAH(
 					if (v === sourceIndex) {
 						continue;
 					}
-					
+
 					const potentialEdgeId = `${nodes[sourceIndex].id}-${nodes[v].id}`;
 					if (existingEdges.has(potentialEdgeId)) {
 						continue;
@@ -122,7 +122,6 @@ export function generateNetworkDPAH(
 			targetIndex = rouletteIndex(targetWeights, randomNumberGenerator);
 			edgeId = `${nodes[sourceIndex].id}-${nodes[targetIndex].id}`;
 			attempts++;
-
 		} while (existingEdges.has(edgeId) && attempts < maxAttempts);
 
 		// Only add edge if it's unique and we haven't exceeded max attempts
@@ -131,7 +130,7 @@ export function generateNetworkDPAH(
 			edges.push({
 				id: edgeId,
 				source: nodes[sourceIndex].id,
-				target: nodes[targetIndex].id,
+				target: nodes[targetIndex].id
 			});
 
 			// After creating an edge, increment the target node's in-degree count.

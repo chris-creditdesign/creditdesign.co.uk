@@ -1,6 +1,6 @@
 <script>
-	import Card from '$lib/Card/index.svelte';
-	import Image from '$lib/Image/index.svelte';
+	import Card from '#lib/Card/index.svelte';
+	import Image from '#lib/Image/index.svelte';
 
 	/**
 	 * - altText
@@ -39,14 +39,13 @@
 		 * Stack space within the text block
 		 */
 		stackSpace = 'var(--s-1)',
-		relatedLinksStackSpace = 'var(--s-3)',
 		theme = '',
-		children
+		children = undefined
 	} = $props();
 
-	let { altText, caption, srcURL } = cardData;
+	let { altText, caption, srcURL } = $derived(cardData);
 
-	let cardDataNoImage = { ...cardData, srcURL: undefined };
+	let cardDataNoImage = $derived({ ...cardData, srcURL: undefined });
 </script>
 
 <div class={`card--side-image ${className}`} data-theme={theme}>
@@ -68,7 +67,6 @@
 						{headlineFontSize}
 						{id}
 						{stackSpace}
-						{relatedLinksStackSpace}
 						cardData={cardDataNoImage}
 						{theme}
 					/>
@@ -76,15 +74,7 @@
 			</div>
 		</div>
 	{:else}
-		<Card
-			{cardData}
-			{cardHeaderStackSpace}
-			{headerLevel}
-			{id}
-			{stackSpace}
-			{relatedLinksStackSpace}
-			{theme}
-		>
+		<Card {cardData} {cardHeaderStackSpace} {headerLevel} {id} {stackSpace} {theme}>
 			{@render children?.()}
 		</Card>
 	{/if}

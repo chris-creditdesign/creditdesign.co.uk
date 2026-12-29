@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { untrack, onMount } from 'svelte';
 	import { Tween } from 'svelte/motion';
 	import { getCanvasContext } from './create-canvas-context.svelte';
 
@@ -33,7 +33,7 @@
 		lineDash = []
 	}: Props = $props();
 
-	const { linkDrawFunctions } = getCanvasContext(key);
+	const { linkDrawFunctions } = getCanvasContext(untrack(() => key));
 
 	let tweenedOpacity = new Tween(0, { duration: 400 });
 
@@ -78,7 +78,7 @@
 		const endTanY = endY - cy;
 		const endAngle = Math.atan2(endTanY, endTanX);
 		const endTanLen = Math.hypot(endTanX, endTanY) || 1;
-		
+
 		// Calculate the exact distance to shorten based on arrowhead geometry
 		// This is the distance from the tip to the base of the triangle along the arrow direction
 		const shortenDistance = head * Math.cos(sideAngle);
@@ -88,12 +88,12 @@
 		// Calculate start line endpoint for double-headed arrows
 		let lineStartX = startX;
 		let lineStartY = startY;
-		
+
 		if (doubleHeaded) {
 			const startTanX = cx - startX;
 			const startTanY = cy - startY;
 			const startTanLen = Math.hypot(startTanX, startTanY) || 1;
-			
+
 			// Position the line to start after the start arrowhead
 			// Move along the tangent direction by the arrowhead base distance
 			lineStartX = startX + (startTanX / startTanLen) * shortenDistance;

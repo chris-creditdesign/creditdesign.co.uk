@@ -4,7 +4,7 @@
 
 	let { children } = $props();
 
-	import '$lib/scss/index.scss';
+	import '#lib/scss/index.scss';
 
 	setDialogContext();
 </script>
@@ -14,4 +14,3 @@
 </main>
 
 <Dialog />
-

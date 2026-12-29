@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { onMount } from "svelte";
-	import { getCanvasContext } from "./create-canvas-context.svelte";
+	import { untrack, onMount } from 'svelte';
+	import { getCanvasContext } from './create-canvas-context.svelte';
 
 	type Props = {
 		key: string;
@@ -21,10 +21,10 @@
 		endY,
 		lineWidth = 1,
 		opacity = 1,
-		color = "#000000",
+		color = '#000000'
 	}: Props = $props();
 
-	const { lineDrawFunctions } = getCanvasContext(key);
+	const { lineDrawFunctions } = getCanvasContext(untrack(() => key));
 
 	onMount(() => {
 		lineDrawFunctions.push(drawFn);

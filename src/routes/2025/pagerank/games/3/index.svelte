@@ -82,10 +82,15 @@
 	};
 
 	const handleNodeDragEnd = (targetNodeId: number | null) => {
-		const { wasDragging, sourceNodeId } = groupContext.endDrag(targetNodeId);
-		
+		const { wasDragging, sourceNodeId } = groupContext.endDrag();
+
 		// If it was actually a drag operation (not just a click), create/remove edge
-		if (wasDragging && sourceNodeId !== null && targetNodeId !== null && sourceNodeId !== targetNodeId) {
+		if (
+			wasDragging &&
+			sourceNodeId !== null &&
+			targetNodeId !== null &&
+			sourceNodeId !== targetNodeId
+		) {
 			const source = sourceNodeId;
 			const target = targetNodeId;
 			const id = `${source}-${target}`;
@@ -97,7 +102,7 @@
 				groupContext.edges = [...groupContext.edges, { id, source, target }];
 			}
 		}
-		
+
 		// Always ensure clean state after any drag interaction (successful or not)
 		// This is critical for subsequent drag operations to work properly
 		if (wasDragging) {

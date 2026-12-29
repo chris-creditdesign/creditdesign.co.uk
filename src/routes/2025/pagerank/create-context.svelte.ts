@@ -1,6 +1,6 @@
-import { setContext, getContext } from "svelte";
+import { setContext, getContext } from 'svelte';
 import { SvelteSet, SvelteMap } from 'svelte/reactivity';
-import type { Node, EnhancedNode, Edge, EnhancedEdge, Data } from "./types";
+import type { Node, EnhancedNode, Edge, EnhancedEdge, Data } from './types';
 import { computePageRank } from './utils/compute-page-rank';
 import { computeInequalityGini } from './utils/compute-inequality-gini';
 import { computeInequity } from './utils/compute-inequity';
@@ -43,28 +43,24 @@ class GroupContext {
 	randomSurfer = $state({
 		visible: false,
 		cx: 0,
-		cy: 0,
+		cy: 0
 	});
 
 	// DERRIVED
 	radius = $derived(this.containerWidth < 600 ? 25 : 30);
-	padding = $derived(
-		{
-			top: this.containerWidth * this.paddingAmount,
-			bottom: this.containerWidth * this.paddingAmount,
-			left: this.containerWidth * this.paddingAmount,
-			right: this.containerWidth * this.paddingAmount,
-		}
-	);
-	height = $derived(
-		this.containerHeight - this.padding.top - this.padding.bottom
-	);
-	width = $derived(
-		this.containerWidth - this.padding.left - this.padding.right
-	);
+	padding = $derived({
+		top: this.containerWidth * this.paddingAmount,
+		bottom: this.containerWidth * this.paddingAmount,
+		left: this.containerWidth * this.paddingAmount,
+		right: this.containerWidth * this.paddingAmount
+	});
+	height = $derived(this.containerHeight - this.padding.top - this.padding.bottom);
+	width = $derived(this.containerWidth - this.padding.left - this.padding.right);
 	centerX = $derived(this.width / 2);
 	centerY = $derived(this.height / 2);
-	ringRadius = $derived(Math.min(this.width, this.height) / 2 - this.padding.left - this.padding.right);
+	ringRadius = $derived(
+		Math.min(this.width, this.height) / 2 - this.padding.left - this.padding.right
+	);
 
 	// Enhanced nodes with scores, cx, and cy properties - optimized single-pass approach
 	enhancedNodes: EnhancedNode[] = $derived.by(() => {
@@ -73,13 +69,12 @@ class GroupContext {
 
 		if (this.nodes.length === 2) {
 			return nodesWithScores.map((node, i) => {
-				const xPos = i === 0
-					? this.width / 6 + this.padding.left
-					: this.width * 5 / 6 + this.padding.left;
+				const xPos =
+					i === 0 ? this.width / 6 + this.padding.left : (this.width * 5) / 6 + this.padding.left;
 				return {
 					...node,
 					cx: xPos,
-					cy: this.centerY,
+					cy: this.centerY
 				};
 			});
 		} else {
@@ -88,7 +83,7 @@ class GroupContext {
 				return {
 					...node,
 					cx: this.centerX + this.ringRadius * Math.cos(angle),
-					cy: this.centerY + this.ringRadius * Math.sin(angle),
+					cy: this.centerY + this.ringRadius * Math.sin(angle)
 				};
 			});
 		}
@@ -101,11 +96,11 @@ class GroupContext {
 		const result: EnhancedEdge[] = [];
 
 		// Create a map for quick lookup
-		this.edges.forEach(edge => {
+		this.edges.forEach((edge) => {
 			edgeMap.set(`${edge.source}-${edge.target}`, edge);
 		});
 
-		this.edges.forEach(edge => {
+		this.edges.forEach((edge) => {
 			const edgeKey = `${edge.source}-${edge.target}`;
 			const reverseKey = `${edge.target}-${edge.source}`;
 
@@ -118,7 +113,7 @@ class GroupContext {
 				// Bidirectional edge found - only add the forward direction
 				result.push({
 					...edge,
-					isBidirectional: true,
+					isBidirectional: true
 				});
 
 				// Mark both directions as processed
@@ -128,7 +123,7 @@ class GroupContext {
 				// Unidirectional edge
 				result.push({
 					...edge,
-					isBidirectional: false,
+					isBidirectional: false
 				});
 
 				processedEdges.add(edgeKey);
@@ -136,7 +131,7 @@ class GroupContext {
 		});
 
 		return result;
-	})
+	});
 
 	// Gini coefficient of PageRank scores
 	giniCoefficient = $derived(computeInequalityGini(this.enhancedNodes));
@@ -153,7 +148,7 @@ class GroupContext {
 
 			this.pointerX = offsetX - this.padding.left;
 			this.pointerY = offsetY - this.padding.top;
-			
+
 			// Ensure mouseOverContainer is true when we're getting pointer moves
 			this.mouseOverContainer = true;
 		}
@@ -208,7 +203,7 @@ class GroupContext {
 		return this.isDragging;
 	};
 
-	endDrag = (targetNodeId: number | null) => {
+	endDrag = () => {
 		const wasDragging = this.isDragging;
 		const sourceNodeId = this.dragStartNodeId;
 
@@ -218,7 +213,7 @@ class GroupContext {
 		this.dragStartTime = 0;
 		this.dragStartX = 0;
 		this.dragStartY = 0;
-		
+
 		// Also ensure active/target states are reset if this was a drag
 		if (wasDragging) {
 			this.activeNodeId = null;

@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { onMount } from "svelte";
-	import { getCanvasContext } from "./create-canvas-context.svelte";
+	import { untrack, onMount } from 'svelte';
+	import { getCanvasContext } from './create-canvas-context.svelte';
 
 	type Props = {
 		key: string;
@@ -12,7 +12,7 @@
 	};
 	let { key, x, y, width, height, colors }: Props = $props();
 
-	const { circleDrawFunctions } = getCanvasContext(key);
+	const { circleDrawFunctions } = getCanvasContext(untrack(() => key));
 
 	onMount(() => {
 		circleDrawFunctions.push(drawFn);

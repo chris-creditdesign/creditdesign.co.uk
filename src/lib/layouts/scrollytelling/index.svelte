@@ -67,6 +67,7 @@
 			<div class="l-flow step">
 				{#each step.step as stepText, stepIndex (`steptext-${stepIndex}`)}
 					<p>
+						<!-- eslint-disable-next-line svelte/no-at-html-tags -- Step markup comes from local article source. -->
 						{@html stepText.value}
 					</p>
 				{/each}

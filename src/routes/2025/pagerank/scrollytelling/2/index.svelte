@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Step } from '../../types';
-	import ScrollyTelling from '$lib/layouts/scrollytelling/index.svelte';
+	import ScrollyTelling from '#lib/layouts/scrollytelling/index.svelte';
 	import { setGroupContext } from '../../create-context.svelte';
 	import { generateNodes } from '../../utils/generate-nodes';
 	import Network from '../../Components/Network.svelte';
@@ -181,7 +181,9 @@
 	<div class="flex-container">
 		<div class="network-container">
 			<div class="l-stack">
-		 		<p class="u-text-align:center u-font-weight:bold">Number of visits from the Random Surfer</p>
+				<p class="u-text-align:center u-font-weight:bold">
+					Number of visits from the Random Surfer
+				</p>
 				<PageRankScores
 					nodes={nodesWithScores}
 					radius={groupContext.radius / 2}

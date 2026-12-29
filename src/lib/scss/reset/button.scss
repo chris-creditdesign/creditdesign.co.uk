@@ -2,16 +2,16 @@
 /* TO CHECK */
 
 button {
-  display: flex;
-  gap: var(--s-2);
-  align-items: center;
-  width: fit-content;
-  padding: var(--s-3) var(--s-2);
-  font-size: inherit;
-  border-style: solid;
-  border-width: 1px;
-  background-color: var(--color-background);
-  cursor: pointer;
+	display: flex;
+	gap: var(--s-2);
+	align-items: center;
+	width: fit-content;
+	padding: var(--s-3) var(--s-2);
+	font-size: inherit;
+	border-style: solid;
+	border-width: 1px;
+	background-color: var(--color-background);
+	cursor: pointer;
 }
 
 button:disabled {
@@ -19,29 +19,29 @@ button:disabled {
 }
 
 button:not(:disabled) {
-  cursor: pointer;
+	cursor: pointer;
 }
 
 button:not(:disabled):hover,
 button:not(:disabled):focus-visible {
-  color: var(--color-link-active);
-  background-color: var(--color-outline);
-  border-color: var(--color-link-active);
-  outline: 3px solid var(--color-outline);
-  fill: var(--color-link-active);
+	color: var(--color-link-active);
+	background-color: var(--color-outline);
+	border-color: var(--color-link-active);
+	outline: 3px solid var(--color-outline);
+	fill: var(--color-link-active);
 }
 
 button:not(:disabled):active {
-  transform: translateY(0.5px);
+	transform: translateY(0.5px);
 }
 
 button:not(:disabled):active,
-button:not(:disabled)[aria-expanded="true"] {
-  color: var(--color-button-expanded);
-  background-color: var(--color-button-background-expanded);
-  fill: var(--color-button-expanded);
+button:not(:disabled)[aria-expanded='true'] {
+	color: var(--color-button-expanded);
+	background-color: var(--color-button-background-expanded);
+	fill: var(--color-button-expanded);
 }
 
 @at-root .no-flexbox-gap button > * + * {
-  margin-left: var(--s-2);
+	margin-left: var(--s-2);
 }

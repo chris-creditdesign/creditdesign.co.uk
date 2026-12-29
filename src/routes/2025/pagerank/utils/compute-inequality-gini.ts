@@ -1,32 +1,32 @@
-import type { EnhancedNode } from "../types";
+import type { EnhancedNode } from '../types';
 
 /**
  * Standard econometric implementation of the Gini coefficient for discrete data.
- * 
+ *
  * The Gini coefficient measures area between the Lorenz curve and perfect equality line:
- * 
+ *
  * - Perfect Equality: Everyone has the same score → Gini = 0
  * - Perfect Inequality: One person has everything, others have nothing → Gini = 1
- * 
+ *
  * The formula essentially:
- * 
+ *
  *  1. Calculates concentration: How much do high-ranked individuals dominate the total?
  * 	2. Normalizes this concentration against a perfect inequality scenario.
  *  3. Adjusts for discreteness: The `-(scoresLength+1)/scoresLength` term corrects for having finite data points
- * 
+ *
  *  ## Example
- * 
+ *
  *  With scores [1, 1, 1] (perfect equality):
- * 
+ *
  * - totalWeightedScores = 1×1 + 2×1 + 3×1 = 6
  * - totalScores = 3
  * - scoresLength = 3
  * - ratio = (2*6)/(3*3) = 1.333
  * - normalizationTerm = (3+1)/3 = 1.333
  * - Gini = 1.333 - 1.333 = 0 (perfect equality)
- * 
+ *
  * With scores [0, 0, 3] (maximum inequality):
- * 
+ *
  * - totalWeightedScores = 1×0 + 2×0 + 3×3 = 9
  * - totalScores = 3
  * - scoresLength = 3

@@ -1,4 +1,4 @@
-import { setContext, getContext } from "svelte";
+import { setContext, getContext } from 'svelte';
 
 type DrawFunction = (context: CanvasRenderingContext2D) => void;
 

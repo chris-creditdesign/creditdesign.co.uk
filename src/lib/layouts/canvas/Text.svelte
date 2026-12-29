@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { onMount } from "svelte";
-	import { getCanvasContext } from "./create-canvas-context.svelte";
+	import { untrack, onMount } from 'svelte';
+	import { getCanvasContext } from './create-canvas-context.svelte';
 
 	type Props = {
 		key: string;
@@ -11,16 +11,9 @@
 		withBox?: boolean;
 	};
 
-	let {
-		key,
-		x,
-		y,
-		text,
-		align = "center",
-		withBox = false,
-	}: Props = $props();
+	let { key, x, y, text, align = 'center', withBox = false }: Props = $props();
 
-	const { lineDrawFunctions: textDrawFunctions } = getCanvasContext(key);
+	const { lineDrawFunctions: textDrawFunctions } = getCanvasContext(untrack(() => key));
 
 	let padding = 10;
 	let width: number | undefined = undefined;
@@ -43,16 +36,16 @@
 			let rectY = y - height * 0.75;
 			// Draw a rectangle behind the text
 			ctx.save();
-			ctx.fillStyle = "#ffffff";
+			ctx.fillStyle = '#ffffff';
 			ctx.fillRect(rectX, rectY, width, height);
-			ctx.strokeStyle = "#000000";
+			ctx.strokeStyle = '#000000';
 			ctx.lineWidth = 1;
 			ctx.strokeRect(rectX, rectY, width, height);
 			ctx.restore();
 		}
 		// Draw the text
 		ctx.save();
-		ctx.fillStyle = "#000000";
+		ctx.fillStyle = '#000000';
 		ctx.textAlign = align;
 		ctx.fillText(text, x, y);
 		ctx.restore();

@@ -1,59 +1,42 @@
-<script>
+<script lang="ts">
 	import { onMount } from 'svelte';
-	import VideoButton from '$lib/VideoButton/index.svelte';
+	import VideoButton from '#lib/VideoButton/index.svelte';
 
-	export let srcURL;
-	export let alt;
-	/**
-	 * Side padding of sloted content
-	 */
-	export let coverSpace = 'var(--s0)';
-	export let coverHeight = '100vh';
-	/**
-	 * Optional class to add to button element.
-	 */
-	export let buttonClassName = '';
-	export let buttonPausedMessage = 'Play video';
-	export let buttonPlayingMessage = 'Pause video';
-	/**
-	 * Optional to add `data-theme` to button element.
-	 */
-	export let buttonTheme = '';
-
-	let slotPresent = Object.keys($$slots).length > 0;
-
-	// If the slot is present add the css class to add a semi-transparent
-	// background and make the text color white.
-	let className = slotPresent ? 'cover-with-background' : null;
-
-	let mounted = false;
-	let paused = true;
-	let prefersReducedMotion = true;
-	let video;
-	let handleBtnClick;
-
-	let srcIMG = srcURL.replace(/-small/, '');
-	let srcWEBM = srcURL
-		.replace(/-small/, '')
-		.slice(0, -4)
-		.concat('.webm');
-	let srcMP4 = srcURL
-		.replace(/-small/, '')
-		.slice(0, -4)
-		.concat('.mp4');
-
-	onMount(async () => {
-		handleBtnClick = () => {
-			video[paused ? 'play' : 'pause']();
-		};
-
+	let {
+		srcURL,
+		alt,
+		coverSpace = 'var(--s0)',
+		coverHeight = '100vh',
+		buttonClassName = '',
+		buttonPausedMessage = 'Play video',
+		buttonPlayingMessage = 'Pause video',
+		buttonTheme = '',
+		children
+	}: {
+		srcURL: string;
+		alt: string;
+		coverSpace?: string;
+		coverHeight?: string;
+		buttonClassName?: string;
+		buttonPausedMessage?: string;
+		buttonPlayingMessage?: string;
+		buttonTheme?: string;
+		children?: import('svelte').Snippet;
+	} = $props();
+	let mounted = $state(false);
+	let paused = $state(true);
+	let prefersReducedMotion = $state(true);
+	let video = $state<HTMLVideoElement>();
+	const srcIMG = $derived(srcURL.replace(/-small/, ''));
+	const base = $derived(srcIMG.slice(0, -4));
+	onMount(() => {
 		mounted = true;
 
 		prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	});
 </script>
 
-<div class={className}>
+<div class={{ 'cover-with-background': !!children }}>
 	<div
 		class="l-cover"
 		style:--cover-space--component={coverSpace}
@@ -63,22 +46,22 @@
 			<video
 				bind:this={video}
 				poster={srcIMG}
-				playsinline="true"
-				muted="true"
+				playsinline
+				muted
 				autoplay={!prefersReducedMotion}
-				loop="true"
+				loop
 				aria-label={alt}
 				bind:paused
 			>
-				<source src={srcWEBM} type="video/webm" />
-				<source src={srcMP4} type="video/mp4" />
+				<source src={base + '.webm'} type="video/webm" />
+				<source src={base + '.mp4'} type="video/mp4" />
 			</video>
 		{:else}
 			<img src={srcURL} {alt} />
 		{/if}
 
 		<div class="e-cover__centered">
-			<slot />
+			{@render children?.()}
 		</div>
 
 		{#if mounted}
@@ -89,7 +72,7 @@
 					playingMessage={buttonPlayingMessage}
 					theme={buttonTheme}
 					{paused}
-					on:click={handleBtnClick}
+					onclick={() => video?.[paused ? 'play' : 'pause']()}
 				/>
 			</div>
 		{/if}

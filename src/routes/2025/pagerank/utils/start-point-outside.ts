@@ -12,7 +12,7 @@ function startpointOutside(
 	// point on the source circle perimeter moved outward towards the target
 	return {
 		x: source.cx + ux * (radius + padding),
-		y: source.cy + uy * (radius + padding),
+		y: source.cy + uy * (radius + padding)
 	};
 }
 

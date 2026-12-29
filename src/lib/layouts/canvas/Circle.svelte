@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { onMount } from "svelte";
-	import { Tween } from "svelte/motion";
-	import { getCanvasContext } from "./create-canvas-context.svelte";
+	import { untrack, onMount } from 'svelte';
+	import { Tween } from 'svelte/motion';
+	import { getCanvasContext } from './create-canvas-context.svelte';
 
 	type Props = {
 		key: string;
@@ -14,17 +14,25 @@
 		index?: number;
 	};
 
-	let { key, r, cx, cy, fill, opacity = 1.0, opacityTweenDuration = 400, index = 0 }: Props = $props();
-	
-	const { circleDrawFunctions } = getCanvasContext(key);
+	let {
+		key,
+		r,
+		cx,
+		cy,
+		fill,
+		opacity = 1.0,
+		opacityTweenDuration = 400,
+		index = 0
+	}: Props = $props();
 
-	const tweenedOpacity = new Tween(0, {
-		duration: opacityTweenDuration,
-		delay: index * 0.5,
-	});
+	const { circleDrawFunctions } = getCanvasContext(untrack(() => key));
 
+	const tweenedOpacity = new Tween(0);
 	$effect(() => {
-		tweenedOpacity.set(opacity);
+		tweenedOpacity.set(opacity, {
+			duration: opacityTweenDuration,
+			delay: index * 0.5
+		});
 	});
 
 	onMount(() => {

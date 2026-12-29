@@ -1,17 +1,17 @@
 /**
  * Generates random samples from a truncated power-law distribution using the inverse transform sampling method.
- * 
+ *
  * A power-law distribution has the probability density function (PDF):
  * `f(x) ∝ x^(-γ)`
- * 
+ *
  * This function creates activity levels for nodes:
- * 
+ *
  * - Nodes with higher activity are more likely to initiate connections
  * - Power-law activity distributions are common in real social networks (few very active users, many less active ones)
  * - Different groups can have different γ parameters (gamma_M vs gamma_m)
  *
  * This helps create realistic network structures where connection patterns follow observed social phenomena
- * 
+ *
  */
 function samplePowerLaw(gamma: number, rng: () => number, xmax = 100) {
 	// Generate uniform random number between 0 and 1

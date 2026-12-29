@@ -1,7 +1,8 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { getGroupContext } from '../create-context.svelte';
-	import Canvas from '$lib/layouts/canvas/index.svelte';
-	import HTML from '$lib/layouts/html/index.svelte';
+	import Canvas from '#lib/layouts/canvas/index.svelte';
+	import HTML from '#lib/layouts/html/index.svelte';
 	import Node from '../Components/Node.svelte';
 	import Edges from '../Components/Edges.svelte';
 	import Pointer from '../Components/Pointer.svelte';
@@ -18,14 +19,22 @@
 		onNodeDragEnd?: (targetNodeId: number | null) => void;
 	};
 
-	let { key, onNodeClick, onNodeMouseEnter, onNodeMouseLeave, onNodeDragStart, onNodeDrag, onNodeDragEnd }: Props = $props();
+	let {
+		key,
+		onNodeClick,
+		onNodeMouseEnter,
+		onNodeMouseLeave,
+		onNodeDragStart,
+		onNodeDrag,
+		onNodeDragEnd
+	}: Props = $props();
 
-	const groupContext = getGroupContext(key);
+	const groupContext = untrack(() => getGroupContext(key));
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions, a11y_no_static_element_interactions -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
-	class={["b-network-container", groupContext.nodes.length === 2 && "e-network-container--binary"]}
+	class={['b-network-container', groupContext.nodes.length === 2 && 'e-network-container--binary']}
 	bind:this={groupContext.containerElement}
 	bind:offsetWidth={groupContext.containerWidth}
 	bind:offsetHeight={groupContext.containerHeight}

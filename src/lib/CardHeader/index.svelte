@@ -1,5 +1,5 @@
 <script>
-	import CardHeadline from '$lib/CardHeadline/index.svelte';
+	import CardHeadline from '#lib/CardHeadline/index.svelte';
 
 	/**
 	 * - eyebrow
@@ -19,14 +19,14 @@
 		id = ''
 	} = $props();
 
-	let { eyebrow, subHead, headline, href } = cardData;
+	let { eyebrow, subHead, headline, href } = $derived(cardData);
 </script>
 
 <header>
 	<div class="l-stack" style="--stack-space--component: {cardHeaderStackSpace};">
 		{#if eyebrow}
 			<p class="b-eyebrow">
-				{@html eyebrow}
+				{eyebrow}
 			</p>
 		{/if}
 
@@ -40,16 +40,16 @@
 					data-event-action="click"
 					data-event-label={headline}
 				>
-					{@html headline}
+					{headline}
 				</a>
 			{:else}
-				{@html headline}
+				{headline}
 			{/if}
 		</CardHeadline>
 
 		{#if subHead}
 			<p class="b-subhead">
-				{@html subHead}
+				{subHead}
 			</p>
 		{/if}
 	</div>
@@ -60,7 +60,8 @@
 		text-decoration: none;
 	}
 
-	.b-eyebrow, .b-subhead {
+	.b-eyebrow,
+	.b-subhead {
 		font-size: 0.8rem;
 	}
 </style>

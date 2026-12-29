@@ -1,15 +1,9 @@
 <script lang="ts">
-	import type { PortfolioItem } from '../types';
-	import WebsiteIntro from '$lib/WebsiteIntro/index.svelte';
-	import ProjectsSection from '$lib/ProjectsSection/index.svelte';
+	import type { PageProps } from './$types';
+	import WebsiteIntro from '#lib/WebsiteIntro/index.svelte';
+	import ProjectsSection from '#lib/ProjectsSection/index.svelte';
 
-	interface Props {
-		data: {
-			projects: PortfolioItem[];
-		};
-	}
-
-	let { data }: Props = $props();
+	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>

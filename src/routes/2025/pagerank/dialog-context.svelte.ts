@@ -1,11 +1,11 @@
-import { setContext, getContext } from "svelte";
+import { setContext, getContext } from 'svelte';
 
 const key = Symbol('dialog-context');
 
 class DialogContext {
 	isOpen = $state(false);
 	isCorrect = $state(false);
-	message = $state('')
+	message = $state('');
 }
 
 const setDialogContext = () => {

@@ -1,5 +1,5 @@
 <script>
-	import CardSideImage from '$lib/CardSideImage/index.svelte';
+	import CardSideImage from '#lib/CardSideImage/index.svelte';
 
 	let {
 		boxSpace = 'var(--s-1)',
@@ -39,9 +39,8 @@
 		 * Stack space within the text block
 		 */
 		stackSpace = 'var(--s-1)',
-		relatedLinksStackSpace = 'var(--s-3)',
 		theme = 'invert',
-		children
+		children = undefined
 	} = $props();
 </script>
 
@@ -59,7 +58,6 @@
 			{sidebarSpace}
 			{imageWidth}
 			{stackSpace}
-			{relatedLinksStackSpace}
 			{theme}
 		>
 			{@render children?.()}

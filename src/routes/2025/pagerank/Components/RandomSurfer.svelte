@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { Tween } from 'svelte/motion';
 	import { getGroupContext } from '../create-context.svelte';
 	import Surfer from './Surfer.svelte';
@@ -9,14 +10,14 @@
 
 	let { key }: Props = $props();
 
-	const groupContext = getGroupContext(key);
+	const groupContext = untrack(() => getGroupContext(key));
 
 	const tweenedCx = new Tween(0, {
-		duration: 300,
+		duration: 300
 	});
 
 	const tweenedCy = new Tween(0, {
-		duration: 300,
+		duration: 300
 	});
 
 	$effect(() => {
@@ -26,11 +27,5 @@
 </script>
 
 {#if groupContext.randomSurfer.visible}
-	<Surfer
-		{key}
-		r={groupContext.radius * 0.6}
-		cx={tweenedCx.current}
-		cy={tweenedCy.current}
-		opacity={1}
-	/>
+	<Surfer {key} r={groupContext.radius * 0.6} cx={tweenedCx.current} cy={tweenedCy.current} />
 {/if}

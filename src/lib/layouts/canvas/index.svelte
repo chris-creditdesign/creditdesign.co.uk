@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import type { Snippet } from 'svelte';
 	import { setCanvasContext } from './create-canvas-context.svelte';
 
@@ -14,11 +15,9 @@
 
 	let { key, width, height, dpr, paddingLeft, paddingTop, children }: Props = $props();
 
-	const canvasContext =
-		setCanvasContext(key);
+	const canvasContext = setCanvasContext(untrack(() => key));
 
-	let ctx: CanvasRenderingContext2D | null = $state(null);
-	let animationFrame: number | null = $state(null);
+	let ctx: CanvasRenderingContext2D | null;
 
 	const drawCanvas = () => {
 		if (!ctx) return;
@@ -56,32 +55,25 @@
 		ctx.restore();
 	};
 
-	// Canvas action for setup and cleanup
-	function canvasAction(canvas: HTMLCanvasElement) {
+	function setupCanvas(canvas: HTMLCanvasElement) {
 		ctx = canvas.getContext('2d');
 
+		if (!ctx) return;
+		let frame: number;
 		function animate() {
 			drawCanvas();
-			animationFrame = requestAnimationFrame(animate);
+			frame = requestAnimationFrame(animate);
 		}
-
-		if (ctx) {
-			animate();
-		}
-
-		return {
-			destroy() {
-				if (animationFrame) {
-					cancelAnimationFrame(animationFrame);
-					animationFrame = null;
-				}
-				ctx = null;
-			}
+		untrack(animate);
+		return () => {
+			cancelAnimationFrame(frame);
+			ctx = null;
 		};
 	}
 </script>
 
-<canvas use:canvasAction width={width * dpr} height={height * dpr} aria-hidden="true"> </canvas>
+<canvas {@attach setupCanvas} width={width * dpr} height={height * dpr} aria-hidden="true">
+</canvas>
 
 {@render children?.()}
 

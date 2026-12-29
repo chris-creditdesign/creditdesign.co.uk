@@ -1,43 +1,38 @@
-# create-svelte
+# Credit Design
 
-Everything you need to build a Svelte project, powered by [`create-svelte`](https://github.com/sveltejs/kit/tree/master/packages/create-svelte);
+Chris Ryan’s portfolio uses Svelte 5, SvelteKit 3 and mdsvex.
 
-## Creating a project
+## Node.js version
 
-If you're seeing this, you've probably already done this step. Congrats!
+This project uses Node.js 24 LTS because Storybook 11’s server-side documentation generator consistently failed with `ERR_WORKER_OUT_OF_MEMORY` on Node.js 26.15.1 on the development VM. If you use nvm, run `nvm install` to select the version in `.nvmrc` before installing dependencies.
 
-```bash
-# create a new project in the current directory
-npm init svelte@next
+Revisit this decision when upgrading Storybook or Node.js. Before changing `.nvmrc`, run `npm run build-storybook` with the proposed Node.js version and [verify that it generates component documentation](#storybook-component-documentation).
 
-# create a new project in my-app
-npm init svelte@next my-app
-```
+## Local development
 
-> Note: the `@next` is temporary
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```bash
+```sh
+npm ci
+npx playwright install chromium
 npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
 ```
 
-## Building
+SvelteKit and mdsvex are configured in `vite.config.ts`. The `#lib` import prefix maps to `src/lib` through `package.json`.
 
-Before creating a production version of your app, install an [adapter](https://kit.svelte.dev/docs#adapters) for your target environment. Then:
+## Verification
 
-```bash
-npm run build
+- `npm run check` checks Svelte and TypeScript.
+- `npm run lint` checks formatting and ESLint rules.
+- `npm test` runs Vitest, including Storybook interactions in Chromium.
+- `npm run build` creates the Netlify production build. Use `npm run preview` to serve it locally.
+- `npm run build-storybook` builds the component library in `storybook-static`. Use `npm run storybook` for interactive development.
+
+## Storybook component documentation
+
+To check the generator without switching your default Node.js version, run the following from the project root after installing dependencies. Replace `24.24.0` with the version you want to test.
+
+```sh
+npx --yes --package=node@24.24.0 npm run build-storybook
+node -p "require('./storybook-static/services/core/docgen/lib-videobutton.json').components['lib-videobutton'].argTypes.paused"
 ```
 
-> You can preview the built app with `npm run preview`, regardless of whether you installed an adapter. This should _not_ be used to serve your app in production.
-
-
-## To render global CSS
-
-	node scripts/render-global-css.cjs
+The generated metadata should describe a boolean control with a default value of `true`.

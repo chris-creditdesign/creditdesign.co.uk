@@ -1,4 +1,7 @@
-<div class="l-sidebar b-website-intro" style="--sidebar-space--component: var(--s-1); --sidebar-content-min-width--component: 50%;">
+<div
+	class="l-sidebar b-website-intro"
+	style="--sidebar-space--component: var(--s-1); --sidebar-content-min-width--component: 50%;"
+>
 	<div class="l-sidebar__content">
 		<img
 			src="img/chris-ryan-guardian.jpg"

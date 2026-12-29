@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Step } from '../../types';
-	import ScrollyTelling from '$lib/layouts/scrollytelling/index.svelte';
+	import ScrollyTelling from '#lib/layouts/scrollytelling/index.svelte';
 	import { setGroupContext } from '../../create-context.svelte';
 	import { generateNodes } from '../../utils/generate-nodes';
 	import Network from '../../Components/Network.svelte';

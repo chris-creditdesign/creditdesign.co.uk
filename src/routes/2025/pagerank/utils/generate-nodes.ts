@@ -1,17 +1,13 @@
-import type { Node } from "../types";
+import type { Node } from '../types';
 
-const generateNodes = (
-	numPlayers: number,
-	numMinority: number,
-	names?: string[]
-) => {
+const generateNodes = (numPlayers: number, numMinority: number, names?: string[]) => {
 	const nodes: Node[] = [];
 	for (let i = 0; i < numPlayers; i++) {
 		nodes.push({
 			id: i,
-			group: i < numMinority ? "m" : "M",
+			group: i < numMinority ? 'm' : 'M',
 			name: names?.[i] || String.fromCharCode(65 + i), // Convert to letters: A, B, C, etc.
-			img: `/img/${i < numMinority ? "min" : "mag"}_${(i % 4) + 1}.png`,
+			img: `/img/${i < numMinority ? 'min' : 'mag'}_${(i % 4) + 1}.png`
 		});
 	}
 

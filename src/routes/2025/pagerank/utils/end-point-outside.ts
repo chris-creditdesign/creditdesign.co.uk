@@ -12,7 +12,7 @@ function endpointOutside(
 	// point on the target circle perimeter plus padding outside it
 	return {
 		x: target.cx - ux * (radius + padding),
-		y: target.cy - uy * (radius + padding),
+		y: target.cy - uy * (radius + padding)
 	};
 }
 

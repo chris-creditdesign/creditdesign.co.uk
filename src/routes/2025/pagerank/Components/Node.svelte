@@ -33,14 +33,14 @@
 	const handlePointerDown = (event: PointerEvent) => {
 		event.preventDefault();
 		event.stopPropagation(); // Prevent scrolling on touch devices
-		
+
 		// Start potential drag
 		const x = event.clientX;
 		const y = event.clientY;
-		
+
 		dragStartPos = { x, y };
-		onDragStart && onDragStart(id, x, y);
-		
+		onDragStart?.(id, x, y);
+
 		// Capture pointer to track movement outside element
 		(event.target as HTMLElement).setPointerCapture(event.pointerId);
 		isDragActive = true;
@@ -49,21 +49,23 @@
 
 	const handlePointerMove = (event: PointerEvent) => {
 		if (!isDragActive) return;
-		
+
 		event.preventDefault();
 		event.stopPropagation(); // Prevent scrolling on touch devices
 		const x = event.clientX;
 		const y = event.clientY;
-		
+
 		// Update drag state and check if threshold exceeded
-		const isDragging = onDrag && onDrag(x, y);
-		
+		const isDragging = onDrag?.(x, y);
+
 		// If we're dragging, check what's under the cursor for target detection
 		if (isDragging) {
 			const elementUnder = document.elementFromPoint(x, y);
 			const nodeButton = elementUnder?.closest('button[data-node-id]');
-			const targetId = nodeButton ? parseInt(nodeButton.getAttribute('data-node-id') || '', 10) : null;
-			
+			const targetId = nodeButton
+				? parseInt(nodeButton.getAttribute('data-node-id') || '', 10)
+				: null;
+
 			// Update mouse enter/leave for target highlighting during drag
 			if (targetId !== null && targetId !== id && onMouseEnter) {
 				onMouseEnter(targetId);
@@ -75,18 +77,18 @@
 
 	const handlePointerUp = (event: PointerEvent) => {
 		if (!isDragActive) return;
-		
+
 		event.preventDefault();
 		event.stopPropagation(); // Prevent scrolling on touch devices
-		
+
 		// Check if we actually dragged (moved beyond threshold)
 		const deltaX = event.clientX - dragStartPos.x;
 		const deltaY = event.clientY - dragStartPos.y;
 		const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
 		const actuallyDragged = distance > 6; // Use same threshold as context (touch-friendly)
-		
+
 		isDragActive = false;
-		
+
 		// Only handle as drag if we actually moved beyond threshold
 		if (actuallyDragged) {
 			// Find the target node under the cursor
@@ -94,11 +96,13 @@
 			const y = event.clientY;
 			const elementUnder = document.elementFromPoint(x, y);
 			const nodeButton = elementUnder?.closest('button[data-node-id]');
-			const targetId = nodeButton ? parseInt(nodeButton.getAttribute('data-node-id') || '', 10) : null;
-			
+			const targetId = nodeButton
+				? parseInt(nodeButton.getAttribute('data-node-id') || '', 10)
+				: null;
+
 			// End drag with target information
-			onDragEnd && onDragEnd(targetId);
-			
+			onDragEnd?.(targetId);
+
 			// Set flag to prevent click event
 			wasDragOperation = true;
 		} else {
@@ -106,11 +110,11 @@
 			// Let the click handler deal with it
 			wasDragOperation = false;
 		}
-		
+
 		// Release pointer capture
 		try {
 			(event.target as HTMLElement).releasePointerCapture(event.pointerId);
-		} catch (e) {
+		} catch {
 			// Ignore errors if pointer capture was already released
 		}
 	};
@@ -118,10 +122,10 @@
 	// Track if this was a drag operation to prevent click after drag
 	let wasDragOperation = $state(false);
 
-	const handleClick = (event: MouseEvent) => {
+	const handleClick = () => {
 		// Only trigger click if it wasn't a drag operation
 		if (!wasDragOperation) {
-			onClick && onClick(id);
+			onClick?.(id);
 		}
 		// Reset the flag after handling click
 		wasDragOperation = false;
@@ -132,12 +136,11 @@
 	class={[isActive && 'active', classValue]}
 	data-node-id={id}
 	onclick={handleClick}
-	onmouseenter={() => onMouseEnter && onMouseEnter(id)}
-	onmouseleave={() => onMouseLeave && onMouseLeave()}
+	onmouseenter={() => onMouseEnter?.(id)}
+	onmouseleave={() => onMouseLeave?.()}
 	onpointerdown={handlePointerDown}
 	onpointermove={handlePointerMove}
 	onpointerup={handlePointerUp}
-
 >
 	{name}
 </button>

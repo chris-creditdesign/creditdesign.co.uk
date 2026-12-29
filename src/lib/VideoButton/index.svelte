@@ -1,13 +1,21 @@
-<script>
-	export let className = '';
-	export let paused = true;
-	export let pausedMessage = 'Play video';
-	export let playingMessage = 'Pause video';
-	/**
-	 * Optional to add `data-theme` to button element.
-	 */
-	export let theme = '';
-	export let disabled = false;
+<script lang="ts">
+	let {
+		className = '',
+		paused = true,
+		pausedMessage = 'Play video',
+		playingMessage = 'Pause video',
+		theme = '',
+		disabled = false,
+		onclick
+	}: {
+		className?: string;
+		paused?: boolean;
+		pausedMessage?: string;
+		playingMessage?: string;
+		theme?: string;
+		disabled?: boolean;
+		onclick?: (event: MouseEvent) => void;
+	} = $props();
 </script>
 
 <button
@@ -16,8 +24,8 @@
 	role="switch"
 	type="button"
 	data-theme={theme}
-	on:click
-	disabled={disabled ? true : null}
+	{onclick}
+	{disabled}
 >
 	{#if paused}
 		{pausedMessage}

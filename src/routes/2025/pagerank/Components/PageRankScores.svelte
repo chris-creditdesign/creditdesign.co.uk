@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { flip } from '$lib/animate/flip';
+	import { flip } from '#lib/animate/flip.js';
 	import { slide } from 'svelte/transition';
 	import type { EnhancedNode } from '../types';
 	import Node from '../Components/Node.svelte';

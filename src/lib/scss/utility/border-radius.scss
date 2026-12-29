@@ -1,5 +1,5 @@
 .u-border-radius {
-  --border-radius: initial;
+	--border-radius: initial;
 
-  border-radius: var(--border-radius, var(--s-1));
+	border-radius: var(--border-radius, var(--s-1));
 }

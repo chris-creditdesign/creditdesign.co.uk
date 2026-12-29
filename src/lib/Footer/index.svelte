@@ -20,8 +20,10 @@
 
 	<p>
 		© Copyright 2027 Chris Ryan. No, sadly not ‘that’ <a
-			href="https://en.wikipedia.org/wiki/Chris_Ryan">Chris Ryan</a
-		>.
+			href="https://en.wikipedia.org/wiki/Chris_Ryan"
+		>
+			Chris Ryan
+		</a>.
 	</p>
 </footer>
 

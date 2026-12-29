@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { PortfolioItem } from '../../types';
-	import CardSideImage from '$lib/CardSideImage/index.svelte';
-	import CardSideImageBox from '$lib/CardSideImageBox/index.svelte';
+	import CardSideImage from '#lib/CardSideImage/index.svelte';
+	import CardSideImageBox from '#lib/CardSideImageBox/index.svelte';
 
 	interface Props {
 		projects: PortfolioItem[];

@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
 	import { onMount } from 'svelte';
 
 	let {
@@ -12,40 +12,26 @@
 		captionSpace = 0
 	} = $props();
 
-	let image;
-
-	let captionSpaceComponent = captionSpace
-		? `--image-caption-space--component: ${captionSpace};`
-		: '';
-
-	let captionStyle = `${captionSpaceComponent}`;
-
-	let src = $state(srcURL);
+	let image: HTMLImageElement;
+	let captionStyle = $derived(
+		captionSpace ? `--image-caption-space--component: ${captionSpace};` : ''
+	);
+	let loadFullSize = $state(false);
+	let src = $derived(loadFullSize ? srcURL.replace(/-small/, '') : srcURL);
 
 	onMount(() => {
-		if ('loading' in HTMLImageElement.prototype) {
-			// Browser supports `loading`..
-			src = srcURL.replace(/-small/, '');
-		} else {
-			// Use Intersection Observer for lazy loading instead
-			let options = {
-				root: null,
-				rootMargin: '0px 0px 0px 0px'
-			};
-
-			let onEnterScreen = ([entry]) => {
-				if (entry.isIntersecting) {
-					src = srcURL.replace(/-small/, '');
-					observer.unobserve(image);
-				}
-			};
-
-			const observer = new IntersectionObserver(onEnterScreen, options);
-
-			observer.observe(image);
-
-			return () => observer.disconnect();
+		if ('loading' in HTMLImageElement.prototype || !('IntersectionObserver' in window)) {
+			loadFullSize = true;
+			return;
 		}
+		const observer = new IntersectionObserver(([entry]) => {
+			if (entry.isIntersecting) {
+				loadFullSize = true;
+				observer.disconnect();
+			}
+		});
+		observer.observe(image);
+		return () => observer.disconnect();
 	});
 </script>
 
@@ -53,7 +39,7 @@
 	<img {src} alt={altText} bind:this={image} loading="lazy" />
 	{#if caption.length}
 		<figcaption style={captionStyle} class="font-size:small font-family:sans-serif">
-			{@html caption}
+			{caption}
 		</figcaption>
 	{/if}
 </figure>
