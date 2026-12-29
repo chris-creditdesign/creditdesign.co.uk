@@ -10,7 +10,7 @@
 			<h2>Hi, I’m Chris Ryan</h2>
 
 			<p>
-				I'm a Senior Art Editor at
+				I'm a Digital Art Director at
 				<a href="https://www.nature.com"><i>Nature</i></a>
 				in London.
 			</p>
